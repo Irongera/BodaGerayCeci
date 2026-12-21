@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Asistencia — Boda de Gera y Ceci</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --olive: #708238;
+            --olive-dark: #5a6b2a;
+            --olive-soft: rgba(112, 130, 56, 0.1);
+            --bone: #F9F8F6;
+            --border: #e5e2dc;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --error: #b9382c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bone);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* ================= ENCABEZADO ================= */
+        .rsvp-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                        url('./Images/MAR_2915.jpeg') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 56px 20px 64px;
+            position: relative;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 30px;
+            transition: background 0.25s, border-color 0.25s;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--white);
+        }
+
+        .rsvp-header img {
+            max-width: 140px;
+            width: 50%;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .rsvp-header h1 {
+            font-size: 3.2rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .rsvp-header p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ================= CONTENEDOR DEL FORMULARIO ================= */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 640px;
+            margin: -32px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 40px 36px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--olive);
+        }
+
+        .card-intro {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .card-intro h2 {
+            font-size: 2.2rem;
+            color: var(--olive);
+            margin-bottom: 8px;
+        }
+
+        .card-intro p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .optional-tag {
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        input[type="text"],
+        input[type="search"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: var(--bone);
+            transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--olive);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px var(--olive-soft);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        /* ================= SELECTOR DE LADO (GERA / CECI) ================= */
+        .side-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .side-btn {
+            padding: 14px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--bone);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .side-btn span {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .side-btn small {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .side-btn:hover {
+            border-color: var(--olive);
+        }
+
+        .side-btn.active {
+            border-color: var(--olive);
+            background: var(--olive-soft);
+            color: var(--olive-dark);
+        }
+
+        /* ================= BUSCADOR Y RESULTADOS ================= */
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-results {
+            list-style: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--white);
+            margin-top: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            display: none;
+        }
+
+        .search-results.visible {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0ede7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.15s;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: var(--olive-soft);
+        }
+
+        .result-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .result-side {
+            font-size: 0.75rem;
+            color: var(--olive);
+            background: var(--olive-soft);
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .search-empty {
+            padding: 14px 16px;
+            color: var(--text-light);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        /* ================= TARJETA DE INVITADO SELECCIONADO ================= */
+        .selected-guest-card {
+            background: var(--bone);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--olive);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .selected-guest-info h3 {
+            font-size: 1.6rem;
+            color: var(--olive-dark);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .passes-badge {
+            display: inline-block;
+            font-size: 0.82rem;
+            color: var(--olive-dark);
+            background: var(--olive-soft);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .change-guest-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .change-guest-btn:hover {
+            border-color: var(--olive);
+            color: var(--olive);
+        }
+
+        /* ================= OPCIONES SÍ / NO ================= */
+        .attendance-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .attendance-option {
+            position: relative;
+        }
+
+        .attendance-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .attendance-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--bone);
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-bottom: 0;
+            transition: all 0.25s ease;
+        }
+
+        .attendance-option label strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .attendance-option label span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .attendance-option input[type="radio"]:checked + label {
+            border-color: var(--olive);
+            background: var(--olive-soft);
+        }
+
+        .attendance-option input[type="radio"]:checked + label strong {
+            color: var(--olive-dark);
+        }
+
+        /* ================= ACOMPAÑANTES DINÁMICOS ================= */
+        .companion-input-row {
+            margin-bottom: 10px;
+        }
+
+        .companion-input-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ================= BOTÓN ENVIAR Y ESTADOS ================= */
+        .submit-btn {
+            width: 100%;
+            background-color: var(--olive);
+            color: var(--white);
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: var(--olive-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(112, 130, 56, 0.25);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .error-banner {
+            display: none;
+            background: #fdf2f2;
+            border: 1px solid #f5c6c2;
+            color: var(--error);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+        }
+
+        .error-banner.visible {
+            display: block;
+        }
+
+        .loading-box {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ================= CONFIRMACIÓN EXITOSA ================= */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .success-state.visible {
+            display: block;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--olive-soft);
+            color: var(--olive);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .success-state h2 {
+            font-size: 2.3rem;
+            color: var(--olive);
+            margin-bottom: 10px;
+        }
+
+        .success-state p {
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .summary-box {
+            background: var(--bone);
+            border-radius: 8px;
+            padding: 18px 20px;
+            text-align: left;
+            margin: 22px 0 28px;
+            font-size: 0.9rem;
+        }
+
+        .summary-box p {
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .summary-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-box strong {
+            color: var(--olive);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 1.5px solid var(--olive);
+            color: var(--olive);
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.25s;
+        }
+
+        .btn-outline:hover {
+            background: var(--olive);
+            color: var(--white);
+        }
+
+        .demo-note {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 20px 36px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .rsvp-header {
+                padding: 72px 16px 56px;
+            }
+            .rsvp-header h1 {
+                font-size: 2.4rem;
+            }
+            .card {
+                padding: 28px 20px;
+            }
+            .attendance-options,
+            .side-tabs {
+                grid-template-columns: 1fr;
+            }
+            .selected-guest-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="rsvp-header">
+        <a href="./index.html" class="back-link">&#8592; Volver</a>
+        <img src="./Images/Monograma_blanco.png" alt="C&G">
+        <h1>Gera y Ceci</h1>
+        <p>17 de Abril de 2027 · Querétaro</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <!-- CARGANDO LISTA DESDE GOOGLE SHEETS -->
+            <div id="loadingBox" class="loading-box hidden">
+                Cargando tu invitación...
+            </div>
+
+            <!-- CONTENEDOR PRINCIPAL DEL FORMULARIO -->
+            <div id="formContainer">
+                <div class="card-intro">
+                    <h2>Confirmar Asistencia</h2>
+                    <p id="introSubtitle">Busca tu nombre para ver tus lugares reservados y confirmar tu asistencia.</p>
+                </div>
+
+                <div id="errorBanner" class="error-banner" role="alert"></div>
+
+                <!-- PASO 1: FILTRO POR LADO + BUSCADOR POR NOMBRE -->
+                <div id="lookupStep">
+                    <div class="form-group">
+                        <label>1. ¿De parte de quién nos acompañas?</label>
+                        <div class="side-tabs">
+                            <button type="button" class="side-btn" data-side="Gera">
+                                <span>Lado de Gera</span>
+                                <small>Familia y amigos del novio</small>
+                            </button>
+                            <button type="button" class="side-btn" data-side="Ceci">
+                                <span>Lado de Ceci</span>
+                                <small>Familia y amigos de la novia</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="searchGroup" class="form-group hidden">
+                        <label for="guestSearch">2. Busca tu nombre</label>
+                        <div class="search-wrapper">
+                            <input
+                                type="search"
+                                id="guestSearch"
+                                placeholder="Escribe al menos 2 letras de tu nombre o apellido..."
+                                autocomplete="off"
+                            >
+                            <ul id="searchResults" class="search-results" role="listbox"></ul>
+                        </div>
+                        <p class="helper-text">Selecciona tu nombre de la lista para ver tus pases asignados.</p>
+                    </div>
+                </div>
+
+                <!-- PASO 2: FORMULARIO DINÁMICO PARA EL INVITADO SELECCIONADO -->
+                <form id="rsvpForm" class="hidden" novalidate>
+                    <div class="selected-guest-card">
+                        <div class="selected-guest-info">
+                            <h3 id="selectedGuestName"></h3>
+                            <span id="selectedGuestPasses" class="passes-badge"></span>
+                        </div>
+                        <button type="button" id="changeGuestBtn" class="change-guest-btn">Cambiar</button>
+                    </div>
+
+                    <!-- ¿Asistirás? -->
+                    <div class="form-group">
+                        <label>¿Nos acompañarás?</label>
+                        <div class="attendance-options">
+                            <div class="attendance-option">
+                                <input type="radio" id="attendYes" name="attending" value="Sí" required>
+                                <label for="attendYes">
+                                    <strong>Sí, ahí estaré</strong>
+                                    <span>¡Qué emoción celebrar juntos!</span>
+                                </label>
+                            </div>
+                            <div class="attendance-option">
+                                <input type="radio" id="attendNo" name="attending" value="No">
+                                <label for="attendNo">
+                                    <strong>No podré asistir</strong>
+                                    <span>Los acompañaré de corazón</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalles dinámicos según maxPases del invitado -->
+                    <div id="attendingDetails" class="hidden">
+                        <div id="guestCountGroup" class="form-group">
+                            <label for="guestCount">Número de personas que asistirán</label>
+                            <select id="guestCount" name="guestCount"></select>
+                            <p id="guestCountHelper" class="helper-text"></p>
+                        </div>
+
+                        <div id="companionsGroup" class="form-group hidden">
+                            <label id="companionsLabel">Nombre(s) de acompañante(s)</label>
+                            <div id="companionsInputsContainer"></div>
+                            <p class="helper-text">Escribe el nombre completo de cada acompañante para organizar las mesas.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dietary">Restricciones alimenticias o alergias <span class="optional-tag">(opcional)</span></label>
+                            <textarea
+                                id="dietary"
+                                name="dietary"
+                                placeholder="Ej. Vegetariano, alergia a mariscos, sin gluten..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">Enviar Confirmación</button>
+                </form>
+
+                <p id="demoBanner" class="demo-note hidden">
+                    Modo prueba activo con invitados de ejemplo (conecta tu Google Sheet en <code>GOOGLE_SCRIPT_URL</code> para usar tu lista real).
+                </p>
+            </div>
+
+            <!-- ESTADO DE ÉXITO -->
+            <div id="successState" class="success-state">
+                <div class="success-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h2 id="successTitle">¡Gracias por confirmar!</h2>
+                <p id="successMessage">Hemos registrado tu respuesta con mucho cariño.</p>
+                <div id="summaryBox" class="summary-box"></div>
+                <a href="./index.html" class="btn-outline">Volver a la Invitación</a>
+                <p id="demoSuccessNote" class="demo-note hidden"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Gera y Ceci · 17 de Abril de 2027
+    </footer>
+
+    <script>
+        // =========================================================================
+        // CONFIGURACIÓN DE GOOGLE SHEETS (Invitados + Confirmaciones)
+        // Pega aquí la URL de tu Web App de Google Apps Script (ver RSVP_GOOGLE_SHEETS_SETUP.md)
+        // Mientras esté vacía, se usará la lista de ejemplo de abajo para pruebas locales.
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "";
+
+        // Invitados de ejemplo para modo prueba local (cuando GOOGLE_SCRIPT_URL está vacía)
+        const DEMO_GUESTS = [
+            { id: "carlos-mendoza", nombre: "Carlos Mendoza", lado: "Gera", maxPases: 2 },
+            { id: "ana-perez", nombre: "Ana Pérez", lado: "Gera", maxPases: 1 },
+            { id: "familia-perez-castillo", nombre: "Familia Pérez Castillo", lado: "Gera", maxPases: 4 },
+            { id: "diego-ramirez", nombre: "Diego Ramírez", lado: "Gera", maxPases: 2 },
+            { id: "sofia-martinez", nombre: "Sofía Martínez", lado: "Ceci", maxPases: 2 },
+            { id: "laura-gomez", nombre: "Laura Gómez", lado: "Ceci", maxPases: 1 },
+            { id: "familia-lopez-ruiz", nombre: "Familia López Ruiz", lado: "Ceci", maxPases: 3 },
+            { id: "mariana-torres", nombre: "Mariana Torres", lado: "Ceci", maxPases: 2 }
+        ];
+
+        // Estado de la página
+        let guests = [];
+        let selectedSide = "";
+        let selectedGuest = null;
+        let isDemoMode = !GOOGLE_SCRIPT_URL;
+
+        // Referencias DOM
+        const loadingBox = document.getElementById("loadingBox");
+        const formContainer = document.getElementById("formContainer");
+        const introSubtitle = document.getElementById("introSubtitle");
+        const errorBanner = document.getElementById("errorBanner");
+        const lookupStep = document.getElementById("lookupStep");
+        const sideButtons = document.querySelectorAll(".side-btn");
+        const searchGroup = document.getElementById("searchGroup");
+        const guestSearch = document.getElementById("guestSearch");
+        const searchResults = document.getElementById("searchResults");
+
+        const rsvpForm = document.getElementById("rsvpForm");
+        const selectedGuestName = document.getElementById("selectedGuestName");
+        const selectedGuestPasses = document.getElementById("selectedGuestPasses");
+        const changeGuestBtn = document.getElementById("changeGuestBtn");
+        const attendYes = document.getElementById("attendYes");
+        const attendNo = document.getElementById("attendNo");
+        const attendingDetails = document.getElementById("attendingDetails");
+        const guestCountGroup = document.getElementById("guestCountGroup");
+        const guestCountSelect = document.getElementById("guestCount");
+        const guestCountHelper = document.getElementById("guestCountHelper");
+        const companionsGroup = document.getElementById("companionsGroup");
+        const companionsLabel = document.getElementById("companionsLabel");
+        const companionsInputsContainer = document.getElementById("companionsInputsContainer");
+        const dietaryInput = document.getElementById("dietary");
+        const submitBtn = document.getElementById("submitBtn");
+        const demoBanner = document.getElementById("demoBanner");
+
+        const successState = document.getElementById("successState");
+        const successTitle = document.getElementById("successTitle");
+        const successMessage = document.getElementById("successMessage");
+        const summaryBox = document.getElementById("summaryBox");
+        const demoSuccessNote = document.getElementById("demoSuccessNote");
+
+        // Normaliza texto para búsqueda sin acentos ni mayúsculas
+        function normalizeText(str) {
+            return String(str || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .trim();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showError(msg) {
+            errorBanner.textContent = msg;
+            errorBanner.classList.add("visible");
+        }
+
+        function clearError() {
+            errorBanner.textContent = "";
+            errorBanner.classList.remove("visible");
+        }
+
+        // Cargar lista de invitados (Google Sheets o modo demo)
+        async function initGuests() {
+            if (!GOOGLE_SCRIPT_URL) {
+                isDemoMode = true;
+                guests = DEMO_GUESTS;
+                demoBanner.classList.remove("hidden");
+                checkDirectGuestLink();
+                return;
+            }
+
+            isDemoMode = false;
+            formContainer.classList.add("hidden");
+            loadingBox.classList.remove("hidden");
+
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                if (!res.ok) throw new Error("No se pudo cargar la lista de invitados");
+                const data = await res.json();
+                guests = Array.isArray(data.guests) ? data.guests : [];
+            } catch (err) {
+                showError("No pudimos cargar la lista de invitados en este momento. Intenta recargar la página.");
+            } finally {
+                loadingBox.classList.add("hidden");
+                formContainer.classList.remove("hidden");
+                checkDirectGuestLink();
+            }
+        }
+
+        // Soporta links directos: rsvp.html?invitado=carlos-mendoza o ?id=carlos-mendoza
+        function checkDirectGuestLink() {
+            const params = new URLSearchParams(window.location.search);
+            const paramId = params.get("invitado") || params.get("id");
+            if (!paramId) return;
+
+            const normalizedParam = normalizeText(paramId);
+            const match = guests.find(
+                (g) => normalizeText(g.id) === normalizedParam || normalizeText(g.nombre) === normalizedParam
+            );
+
+            if (match) {
+                selectGuest(match, true);
+            } else {
+                showError("No encontramos esa invitación directa, pero puedes buscar tu nombre aquí abajo.");
+            }
+        }
+
+        // Selección de lado (Gera / Ceci)
+        sideButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                clearError();
+                selectedSide = btn.dataset.side;
+                sideButtons.forEach((b) => b.classList.toggle("active", b === btn));
+                searchGroup.classList.remove("hidden");
+                guestSearch.value = "";
+                searchResults.innerHTML = "";
+                searchResults.classList.remove("visible");
+                guestSearch.focus();
+            });
+        });
+
+        // Buscador dinámico filtrado por lado
+        guestSearch.addEventListener("input", () => {
+            clearError();
+            const query = normalizeText(guestSearch.value);
+            if (query.length < 2) {
+                searchResults.innerHTML = "";
+                searchResults.classList.remove("visible");
+                return;
+            }
+
+            const matches = guests.filter((g) => {
+                const sameSide = normalizeText(g.lado) === normalizeText(selectedSide);
+                const matchesName = normalizeText(g.nombre).includes(query);
+                return sameSide && matchesName;
+            });
+
+            if (matches.length === 0) {
+                searchResults.innerHTML = `<li class="search-empty">No encontramos coincidencias en el lado de ${escapeHtml(selectedSide)}. Verifica cómo está escrito tu nombre o prueba el otro lado.</li>`;
+                searchResults.classList.add("visible");
+                return;
+            }
+
+            searchResults.innerHTML = matches
+                .slice(0, 8)
+                .map(
+                    (g) => `
+                    <li class="search-result-item" role="option" data-id="${escapeHtml(g.id)}">
+                        <span class="result-name">${escapeHtml(g.nombre)}</span>
+                        <span class="result-side">Lado de ${escapeHtml(g.lado)}</span>
+                    </li>`
+                )
+                .join("");
+
+            searchResults.classList.add("visible");
+        });
+
+        // Al hacer clic en un invitado de la lista
+        searchResults.addEventListener("click", (e) => {
+            const item = e.target.closest(".search-result-item");
+            if (!item) return;
+            const guestId = item.dataset.id;
+            const guest = guests.find((g) => String(g.id) === String(guestId));
+            if (guest) selectGuest(guest, false);
+        });
+
+        // Configura el formulario dinámicamente según los pases del invitado
+        function selectGuest(guest, fromDirectLink) {
+            clearError();
+            selectedGuest = guest;
+            const maxPases = Math.max(1, parseInt(guest.maxPases, 10) || 1);
+
+            selectedGuestName.textContent = guest.nombre;
+
+            if (maxPases === 1) {
+                selectedGuestPasses.textContent = "1 lugar reservado (invitación individual)";
+            } else if (maxPases === 2) {
+                selectedGuestPasses.textContent = "Hasta 2 lugares reservados (incluye +1)";
+            } else {
+                selectedGuestPasses.textContent = `Hasta ${maxPases} lugares reservados`;
+            }
+
+            // Construir opciones del selector de personas (1..maxPases)
+            guestCountSelect.innerHTML = "";
+            for (let i = 1; i <= maxPases; i++) {
+                const opt = document.createElement("option");
+                opt.value = String(i);
+                if (i === 1) {
+                    opt.textContent = "1 persona (solo yo)";
+                } else if (i === 2 && maxPases === 2) {
+                    opt.textContent = "2 personas (yo + 1 acompañante)";
+                } else {
+                    opt.textContent = `${i} personas`;
+                }
+                guestCountSelect.appendChild(opt);
+            }
+
+            // Si tiene solo 1 pase, ocultar el selector de número de personas
+            if (maxPases === 1) {
+                guestCountGroup.classList.add("hidden");
+                companionsGroup.classList.add("hidden");
+                companionsInputsContainer.innerHTML = "";
+            } else {
+                guestCountGroup.classList.remove("hidden");
+                guestCountSelect.value = String(maxPases);
+                guestCountHelper.textContent = `Tu invitación permite confirmar hasta ${maxPases} ${maxPases === 2 ? "personas (tú y tu +1)" : "personas"}.`;
+            }
+
+            // Resetear selección previa de asistencia
+            attendYes.checked = false;
+            attendNo.checked = false;
+            attendingDetails.classList.add("hidden");
+            dietaryInput.value = "";
+
+            introSubtitle.textContent = fromDirectLink
+                ? "¡Hola! Preparamos esta invitación especialmente para ti."
+                : "Confirma si nos acompañarás y los detalles de tus lugares.";
+
+            lookupStep.classList.add("hidden");
+            rsvpForm.classList.remove("hidden");
+        }
+
+        // Cambiar de invitado
+        changeGuestBtn.addEventListener("click", () => {
+            clearError();
+            selectedGuest = null;
+            rsvpForm.classList.add("hidden");
+            lookupStep.classList.remove("hidden");
+            introSubtitle.textContent = "Busca tu nombre para ver tus lugares reservados y confirmar tu asistencia.";
+            guestSearch.value = "";
+            searchResults.innerHTML = "";
+            searchResults.classList.remove("visible");
+        });
+
+        // Renderizar inputs de acompañantes dinámicamente
+        function renderCompanionInputs() {
+            const count = parseInt(guestCountSelect.value, 10) || 1;
+            const extraCount = count - 1;
+
+            if (extraCount <= 0) {
+                companionsGroup.classList.add("hidden");
+                companionsInputsContainer.innerHTML = "";
+                return;
+            }
+
+            companionsGroup.classList.remove("hidden");
+            companionsLabel.textContent =
+                extraCount === 1
+                    ? "Nombre de tu acompañante (+1)"
+                    : `Nombres de tus ${extraCount} acompañantes`;
+
+            // Preservar valores ya escritos si el usuario cambia el número
+            const existingValues = Array.from(
+                companionsInputsContainer.querySelectorAll("input")
+            ).map((input) => input.value);
+
+            companionsInputsContainer.innerHTML = "";
+            for (let i = 0; i < extraCount; i++) {
+                const row = document.createElement("div");
+                row.className = "companion-input-row";
+
+                const input = document.createElement("input");
+                input.type = "text";
+                input.className = "companion-input";
+                input.placeholder =
+                    extraCount === 1
+                        ? "Nombre completo de tu acompañante"
+                        : `Nombre completo del acompañante ${i + 1}`;
+                input.value = existingValues[i] || "";
+
+                row.appendChild(input);
+                companionsInputsContainer.appendChild(row);
+            }
+        }
+
+        function updateAttendingVisibility() {
+            clearError();
+            if (attendYes.checked) {
+                attendingDetails.classList.remove("hidden");
+                renderCompanionInputs();
+            } else {
+                attendingDetails.classList.add("hidden");
+            }
+        }
+
+        attendYes.addEventListener("change", updateAttendingVisibility);
+        attendNo.addEventListener("change", updateAttendingVisibility);
+        guestCountSelect.addEventListener("change", renderCompanionInputs);
+
+        // Enviar confirmación
+        rsvpForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearError();
+
+            if (!selectedGuest) {
+                showError("Por favor selecciona tu nombre primero.");
+                return;
+            }
+
+            const attending = attendYes.checked ? "Sí" : (attendNo.checked ? "No" : "");
+            if (!attending) {
+                showError("Por favor selecciona si nos podrás acompañar.");
+                return;
+            }
+
+            const maxPases = Math.max(1, parseInt(selectedGuest.maxPases, 10) || 1);
+            const guestCount =
+                attending === "Sí"
+                    ? Math.min(maxPases, Math.max(1, parseInt(guestCountSelect.value, 10) || 1))
+                    : 0;
+
+            let companionNames = [];
+            if (attending === "Sí" && guestCount > 1) {
+                const inputs = Array.from(companionsInputsContainer.querySelectorAll("input"));
+                companionNames = inputs.map((i) => i.value.trim());
+                const emptyIdx = companionNames.findIndex((name) => !name);
+                if (emptyIdx !== -1) {
+                    showError("Por favor escribe el nombre completo de cada acompañante.");
+                    inputs[emptyIdx].focus();
+                    return;
+                }
+            }
+
+            const dietary = attending === "Sí" ? dietaryInput.value.trim() : "";
+
+            const payload = {
+                timestamp: new Date().toISOString(),
+                id: selectedGuest.id,
+                fullName: selectedGuest.nombre,
+                side: selectedGuest.lado,
+                attending,
+                maxPases,
+                guestCount,
+                companions: companionNames.length ? companionNames.join(", ") : "Ninguno",
+                dietary: dietary || "Ninguna"
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Enviando...";
+
+            try {
+                if (GOOGLE_SCRIPT_URL) {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload)
+                    });
+                } else {
+                    const saved = JSON.parse(localStorage.getItem("rsvp_demo_submissions") || "[]");
+                    saved.push(payload);
+                    localStorage.setItem("rsvp_demo_submissions", JSON.stringify(saved));
+                }
+
+                formContainer.classList.add("hidden");
+                successState.classList.add("visible");
+
+                if (attending === "Sí") {
+                    successTitle.textContent = "¡Nos vemos en la boda!";
+                    successMessage.textContent = "Gracias por confirmar tu asistencia. ¡Qué alegría compartir este día contigo!";
+                    summaryBox.innerHTML = `
+                        <p><strong>Invitado:</strong> ${escapeHtml(payload.fullName)} (Lado de ${escapeHtml(payload.side)})</p>
+                        <p><strong>Asistencia:</strong> Sí asistiré (${payload.guestCount} ${payload.guestCount === 1 ? "persona" : "personas"})</p>
+                        ${companionNames.length ? `<p><strong>Acompañante(s):</strong> ${escapeHtml(payload.companions)}</p>` : ""}
+                        <p><strong>Restricciones / Alergias:</strong> ${escapeHtml(payload.dietary)}</p>
+                    `;
+                } else {
+                    successTitle.textContent = "¡Gracias por avisarnos!";
+                    successMessage.textContent = "Te vamos a extrañar mucho, pero agradecemos de corazón que nos hayas confirmado.";
+                    summaryBox.innerHTML = `
+                        <p><strong>Invitado:</strong> ${escapeHtml(payload.fullName)}</p>
+                        <p><strong>Asistencia:</strong> No podré asistir</p>
+                    `;
+                }
+
+                if (isDemoMode) {
+                    demoSuccessNote.classList.remove("hidden");
+                    demoSuccessNote.textContent = "Modo prueba local activo: pega tu URL de Google Apps Script en GOOGLE_SCRIPT_URL para guardar en Google Sheets.";
+                }
+            } catch (err) {
+                showError("Ocurrió un error al enviar tu confirmación. Por favor intenta de nuevo.");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Enviar Confirmación";
+            }
+        });
+
+        // Iniciar al cargar la página
+        initGuests();
+    </script>
+</body>
+</html>
