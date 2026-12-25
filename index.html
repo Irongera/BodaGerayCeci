@@ -54,8 +54,8 @@
 
         /* ================= 1. ENCABEZADO (HERO) ================= */
         .hero {
-            height: 100vh;
-            min-height: 600px;
+            min-height: 100vh;
+            min-height: 100svh; /* crece si el contenido no cabe, así nunca se corta */
             background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
                         url('./Images/MAR_2915.jpeg') center/cover no-repeat;
             display: flex;
@@ -69,6 +69,8 @@
         .hero img {
             max-width: 350px; /* Tamaño máximo del logo en escritorio (ajústalo a tu gusto) */
             width: 90%; /* Evita que pegue con los bordes en pantallas medianas */
+            max-height: 38vh; /* El logo se adapta a pantallas bajas (laptops, horizontal) */
+            object-fit: contain;
             height: auto; /* Mantiene la proporción exacta para que no se deforme */
             animation: fadeInDown 1s ease;
         }
